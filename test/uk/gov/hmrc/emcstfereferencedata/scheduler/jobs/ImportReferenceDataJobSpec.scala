@@ -297,28 +297,28 @@ class ImportReferenceDataJobSpec
   "ImportReferenceDataJob.importReferenceData" should "import the configured codelists and build the derived domain objects" in {
     // CRDL connector responses
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC36")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC36), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC36Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC37")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC37), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC37Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC66")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC66), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC66Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("E200")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.E200), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
@@ -326,28 +326,28 @@ class ImportReferenceDataJobSpec
       .thenReturn(Future.successful(E200Entries))
 
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC36")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC36), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(HMRCBC36Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC37")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC37), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(HMRCBC37Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC66")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC66), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(HMRCBC66Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCE200")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCE200), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
@@ -377,28 +377,28 @@ class ImportReferenceDataJobSpec
   it should "roll back and fail to build excise products when there is an issue fetching one of the required codelists" in {
     // CRDL connector responses
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC36")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC36), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC36Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC37")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC37), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC37Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC66")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC66), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.failed(UpstreamErrorResponse("Boom!", Status.INTERNAL_SERVER_ERROR)))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("E200")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.E200), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
@@ -406,28 +406,28 @@ class ImportReferenceDataJobSpec
       .thenReturn(Future.successful(E200Entries))
 
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC36")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC36), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(HMRCBC36Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC37")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC37), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(HMRCBC37Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC66")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC66), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(HMRCBC66Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCE200")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCE200), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
@@ -460,28 +460,28 @@ class ImportReferenceDataJobSpec
   it should "roll back and fail to build CN codes when there is an issue fetching one of the required codelists" in {
     // CRDL connector responses
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC36")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC36), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC36Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC37")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC37), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC37Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC66")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC66), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC66Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("E200")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.E200), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
@@ -489,28 +489,28 @@ class ImportReferenceDataJobSpec
       .thenReturn(Future.failed(UpstreamErrorResponse("Boom!", Status.INTERNAL_SERVER_ERROR)))
 
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC36")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC36), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(HMRCBC36Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC37")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC37), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(HMRCBC37Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC66")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC66), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(HMRCBC66Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCE200")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCE200), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
@@ -543,28 +543,28 @@ class ImportReferenceDataJobSpec
   it should "roll back and fail to build either domain object when there is an issue fetching the excise products codelist" in {
     // CRDL connector responses
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC36")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC36), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.failed(UpstreamErrorResponse("Boom!", Status.INTERNAL_SERVER_ERROR)))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC37")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC37), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC37Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC66")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC66), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC66Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("E200")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.E200), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
@@ -572,28 +572,28 @@ class ImportReferenceDataJobSpec
       .thenReturn(Future.successful(E200Entries))
 
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC36")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC36), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC36Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC37")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC37), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC37Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC66")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC66), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC66Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCE200")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCE200), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
@@ -623,28 +623,28 @@ class ImportReferenceDataJobSpec
   it should "roll back when there is an issue saving the excise products" in {
     // CRDL connector responses
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC36")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC36), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC36Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC37")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC37), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC37Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC66")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC66), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC66Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("E200")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.E200), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
@@ -652,28 +652,28 @@ class ImportReferenceDataJobSpec
       .thenReturn(Future.successful(E200Entries))
 
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC36")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC36), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(HMRCBC36Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC37")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC37), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(HMRCBC37Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC66")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC66), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(HMRCBC66Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCE200")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCE200), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
@@ -705,28 +705,28 @@ class ImportReferenceDataJobSpec
   it should "roll back when there is an issue saving the CN codes" in {
     // CRDL connector responses
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC36")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC36), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC36Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC37")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC37), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC37Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("BC66")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.BC66), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(BC66Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("E200")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.E200), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
@@ -734,28 +734,28 @@ class ImportReferenceDataJobSpec
       .thenReturn(Future.successful(E200Entries))
 
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC36")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC36), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(HMRCBC36Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC37")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC37), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(HMRCBC37Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCBC66")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCBC66), equalTo(None), equalTo(None))(using
         any(),
         any()
       )
     )
       .thenReturn(Future.successful(HMRCBC66Entries))
     when(
-      crdlConnector.fetchCodeList(CodeListCode(equalTo("HMRCE200")), equalTo(None), equalTo(None))(using
+      crdlConnector.fetchCodeList(equalTo(CodeListCode.HMRCE200), equalTo(None), equalTo(None))(using
         any(),
         any()
       )

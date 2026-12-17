@@ -42,30 +42,27 @@ class CrdlConnector @Inject() (config: AppConfig, httpClient: HttpClientV2)(usin
   private val throwOnFailureReads = throwOnFailure(readEitherOf[List[CrdlCodeListEntry]])
   private val crdlCacheUrl        = url"${config.crdlCacheUrl}/${config.crdlCachePath.split('/')}"
 
-  private def urlFor(
-    code: CodeListCode,
+  private def queryFor(
     filterKeys: Option[Set[String]],
     filterProperties: Option[Map[String, Any]]
-  ): URL =
-    (filterKeys, filterProperties) match {
-      case (Some(keys), Some(properties)) =>
-        url"$crdlCacheUrl/${code.value}?keys=${keys.mkString(",")}&$properties"
-      case (Some(keys), None) =>
-        url"$crdlCacheUrl/${code.value}?keys=${keys.mkString(",")}"
-      case (None, Some(properties)) =>
-        url"$crdlCacheUrl/${code.value}?$properties"
-      case (None, None) =>
-        url"$crdlCacheUrl/${code.value}"
-    }
+  ): Map[String, Any] = {
+    val keysOrEmpty = filterKeys.map(keys => Map("keys" -> keys.mkString(","))).getOrElse(Map.empty)
+    val propsOrEmpty = filterProperties.getOrElse(Map.empty)
+    keysOrEmpty ++ propsOrEmpty
+  }
 
-  def fetchCodeList(
-    code: CodeListCode,
-    filterKeys: Option[Set[String]],
-    filterProperties: Option[Map[String, Any]]
-  )(using hc: HeaderCarrier, ec: ExecutionContext): Future[List[CrdlCodeListEntry]] = {
+  private def urlFor(code: CodeListCode, query: Map[String, Any]): URL =
+    url"$crdlCacheUrl/${code.value}?$query"
+
+  private def fetchCodeListFromUrl(code: CodeListCode, url: URL)(using
+    hc: HeaderCarrier,
+    ec: ExecutionContext
+  ): Future[List[CrdlCodeListEntry]] = {
     // Use the internal-auth token to call the crdl-cache service
     val hcWithInternalAuth = hc.copy(authorization = Some(Authorization(config.internalAuthToken)))
+
     logger.info(s"Fetching ${code.value} codelist from crdl-cache")
+
     val fetchResult = retryFor(s"fetch of codelist entries for ${code.value}") {
       // No point in retrying if our request is wrong
       case Upstream4xxResponse(_) => false
@@ -73,12 +70,31 @@ class CrdlConnector @Inject() (config: AppConfig, httpClient: HttpClientV2)(usin
       case Upstream5xxResponse(_) => true
     } {
       httpClient
-        .get(urlFor(code, filterKeys, filterProperties))(using hcWithInternalAuth)
+        .get(url)(using hcWithInternalAuth)
         .execute[List[CrdlCodeListEntry]](using throwOnFailureReads)
     }
+
     fetchResult.failed.foreach(err =>
       logger.error(s"Retries exceeded while fetching ${code.value} ", err)
     )
+
     fetchResult
+  }
+
+  def fetchCodeList(
+    code: CodeListCode,
+    filterKeys: Option[Set[String]],
+    filterProperties: Option[Map[String, Any]]
+  )(using hc: HeaderCarrier, ec: ExecutionContext): Future[List[CrdlCodeListEntry]] = {
+    val domainPhase = Map("domain" -> code.domainPhase.domain, "phase" -> code.domainPhase.phase)
+    val baseQuery   = queryFor(filterKeys, filterProperties)
+    val domainPhaseQuery = baseQuery ++ domainPhase
+
+    fetchCodeListFromUrl(code, urlFor(code, domainPhaseQuery)).flatMap { results =>
+      if (results.nonEmpty)
+        Future.successful(results)
+      else
+        fetchCodeListFromUrl(code, urlFor(code, baseQuery))
+    }
   }
 }

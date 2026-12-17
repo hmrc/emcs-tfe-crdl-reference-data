@@ -16,24 +16,50 @@
 
 package uk.gov.hmrc.emcstfereferencedata.models.crdl
 
-import play.api.libs.json.{Format, Json}
+import play.api.libs.json.{Format, JsonValidationError, Reads, Writes}
+import uk.gov.hmrc.emcstfereferencedata.models.crdl.DomainPhase.*
 
-case class CodeListCode(value: String) extends AnyVal
+case class CodeListCode(domainPhase: DomainPhase, value: String)
 
 object CodeListCode {
-  given Format[CodeListCode] = Json.valueFormat[CodeListCode]
-  val BC08                   = CodeListCode("BC08")
-  val BC11                   = CodeListCode("BC11")
-  val BC17                   = CodeListCode("BC17")
-  val BC35                   = CodeListCode("BC35")
-  val BC36                   = CodeListCode("BC36")
-  val BC37                   = CodeListCode("BC37")
-  val BC41                   = CodeListCode("BC41")
-  val BC66                   = CodeListCode("BC66")
-  val BC106                  = CodeListCode("BC106")
-  val E200                   = CodeListCode("E200")
-  val HMRCBC36               = CodeListCode("HMRCBC36")
-  val HMRCBC37               = CodeListCode("HMRCBC37")
-  val HMRCBC66               = CodeListCode("HMRCBC66")
-  val HMRCE200               = CodeListCode("HMRCE200")
+  val BC08     = CodeListCode(Excise42, "BC08")
+  val BC11     = CodeListCode(Excise42, "BC11")
+  val BC17     = CodeListCode(Excise42, "BC17")
+  val BC35     = CodeListCode(Excise42, "BC35")
+  val BC36     = CodeListCode(Excise42, "BC36")
+  val BC37     = CodeListCode(Excise42, "BC37")
+  val BC41     = CodeListCode(Excise42, "BC41")
+  val BC66     = CodeListCode(Excise42, "BC66")
+  val BC106    = CodeListCode(Excise42, "BC106")
+  val E200     = CodeListCode(Excise42, "E200")
+  val HMRCBC36 = CodeListCode(VPD2026, "HMRCBC36")
+  val HMRCBC37 = CodeListCode(VPD2026, "HMRCBC37")
+  val HMRCBC66 = CodeListCode(VPD2026, "HMRCBC66")
+  val HMRCE200 = CodeListCode(VPD2026, "HMRCE200")
+
+  private val codes: Map[String, CodeListCode] = Set(
+    BC08,
+    BC11,
+    BC17,
+    BC35,
+    BC36,
+    BC37,
+    BC41,
+    BC66,
+    BC106,
+    E200,
+    HMRCBC36,
+    HMRCBC37,
+    HMRCBC66,
+    HMRCE200
+  ).map(code => code.value -> code).toMap
+
+  val writes: Writes[CodeListCode] = Writes.of[String].contramap(_.value)
+
+  val reads: Reads[CodeListCode] = Reads
+    .of[String]
+    .filter(JsonValidationError("Unknown codelist code"))(codes.contains)
+    .map(codes.apply)
+
+  given Format[CodeListCode] = Format(reads, writes)
 }

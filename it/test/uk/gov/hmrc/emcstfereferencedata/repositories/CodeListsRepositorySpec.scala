@@ -49,7 +49,7 @@ class CodeListsRepositorySpec
 
   "CodeListsRepository" should {
     "save entries from the countries codelist" in {
-      val codeListCode = CodeListCode("BC08")
+      val codeListCode = CodeListCode.BC08
 
       val crdlEntries = countriesResult.map { case (key, value) =>
         CrdlCodeListEntry(key, value, Json.obj())
@@ -66,7 +66,7 @@ class CodeListsRepositorySpec
     }
 
     "remove previous entries when a new list of entries is saved" in {
-      val codeListCode = CodeListCode("BC66")
+      val codeListCode = CodeListCode.BC66
 
       val existingEntries = List(
         CodeListEntry(
@@ -109,9 +109,9 @@ class CodeListsRepositorySpec
     }
 
     "combine together entries of the CN codes and excise products codelists using the CN code <-> excise products correspondence" in {
-      val productsCode                = CodeListCode("BC36")
-      val cnCodesCode                 = CodeListCode("BC37")
-      val cnCodesToExciseProductsCode = CodeListCode("E200")
+      val productsCode                = CodeListCode.BC36
+      val cnCodesCode                 = CodeListCode.BC37
+      val cnCodesToExciseProductsCode = CodeListCode.E200
 
       val codeListEntries = Seq(
         // CN Codes <-> Excise Products
@@ -369,8 +369,8 @@ class CodeListsRepositorySpec
     }
 
     "combine together entries of the excise products and product categories codelists" in {
-      val productsCode   = CodeListCode("BC36")
-      val categoriesCode = CodeListCode("BC66")
+      val productsCode   = CodeListCode.BC36
+      val categoriesCode = CodeListCode.BC66
 
       val codeListEntries = Seq(
         // Excise product categories
@@ -473,8 +473,8 @@ class CodeListsRepositorySpec
       exciseProducts should contain theSameElementsAs expectedExciseProducts
     }
     "throw an error and keep existing CnCodes when no products are fetched from CRDL-cache" in {
-      val productsCode   = CodeListCode("BC36")
-      val categoriesCode = CodeListCode("BC66")
+      val productsCode   = CodeListCode.BC36
+      val categoriesCode = CodeListCode.BC66
 
       val codeListEntries = Seq(
         CodeListEntry(

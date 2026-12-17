@@ -92,7 +92,7 @@ class RetrieveOtherReferenceDataServiceSpec
       val codeListEntrySeq = convertToCrdlCodeListEntrySeq(testWineOperationsResult)
 
       when(
-        crdlConnector.fetchCodeList(CodeListCode(equalTo("BC41")), equalTo(None), equalTo(None))(
+        crdlConnector.fetchCodeList(equalTo(CodeListCode.BC41), equalTo(None), equalTo(None))(
           using
           any(),
           any()
@@ -110,7 +110,7 @@ class RetrieveOtherReferenceDataServiceSpec
       val codeListEntrySeq = convertToCrdlCodeListEntrySeq(memberStatesResult)
 
       when(
-        crdlConnector.fetchCodeList(CodeListCode(equalTo("BC11")), equalTo(None), equalTo(None))(
+        crdlConnector.fetchCodeList(equalTo(CodeListCode.BC11), equalTo(None), equalTo(None))(
           using
           any(),
           any()
@@ -127,7 +127,7 @@ class RetrieveOtherReferenceDataServiceSpec
       val codeListEntrySeq = convertToCrdlCodeListEntrySeq(countriesResult)
 
       when(
-        crdlConnector.fetchCodeList(CodeListCode(equalTo("BC08")), equalTo(None), equalTo(None))(
+        crdlConnector.fetchCodeList(equalTo(CodeListCode.BC08), equalTo(None), equalTo(None))(
           using
           any(),
           any()
@@ -144,7 +144,7 @@ class RetrieveOtherReferenceDataServiceSpec
       val codeListEntrySeq = convertToCrdlCodeListEntrySeq(transportUnitsResult)
 
       when(
-        crdlConnector.fetchCodeList(CodeListCode(equalTo("BC35")), equalTo(None), equalTo(None))(
+        crdlConnector.fetchCodeList(equalTo(CodeListCode.BC35), equalTo(None), equalTo(None))(
           using
           any(),
           any()
@@ -161,7 +161,7 @@ class RetrieveOtherReferenceDataServiceSpec
       val codeListEntrySeq = convertToCrdlCodeListEntrySeq(typesOfDocumentResult)
 
       when(
-        crdlConnector.fetchCodeList(CodeListCode(equalTo("BC106")), equalTo(None), equalTo(None))(
+        crdlConnector.fetchCodeList(equalTo(CodeListCode.BC106), equalTo(None), equalTo(None))(
           using
           any(),
           any()
@@ -179,7 +179,7 @@ class RetrieveOtherReferenceDataServiceSpec
         val codeListEntrySeq = convertToCrdlCodeListEntrySeq(memberStatesResult)
 
         when(
-          crdlConnector.fetchCodeList(CodeListCode(equalTo("BC11")), equalTo(None), equalTo(None))(
+          crdlConnector.fetchCodeList(equalTo(CodeListCode.BC11), equalTo(None), equalTo(None))(
             using
             any(),
             any()
@@ -188,7 +188,7 @@ class RetrieveOtherReferenceDataServiceSpec
           .thenReturn(Future.successful(codeListEntrySeq))
 
         when(
-          crdlConnector.fetchCodeList(CodeListCode(equalTo("BC08")), equalTo(None), equalTo(None))(
+          crdlConnector.fetchCodeList(equalTo(CodeListCode.BC08), equalTo(None), equalTo(None))(
             using
             any(),
             any()
@@ -202,7 +202,7 @@ class RetrieveOtherReferenceDataServiceSpec
 
       "retrieveMemberStates method returns no data and retrieveCountries method returns data" in {
         when(
-          crdlConnector.fetchCodeList(CodeListCode(equalTo("BC11")), equalTo(None), equalTo(None))(
+          crdlConnector.fetchCodeList(equalTo(CodeListCode.BC11), equalTo(None), equalTo(None))(
             using
             any(),
             any()
@@ -212,7 +212,7 @@ class RetrieveOtherReferenceDataServiceSpec
         val codeListEntrySeq = convertToCrdlCodeListEntrySeq(countriesResult)
 
         when(
-          crdlConnector.fetchCodeList(CodeListCode(equalTo("BC08")), equalTo(None), equalTo(None))(
+          crdlConnector.fetchCodeList(equalTo(CodeListCode.BC08), equalTo(None), equalTo(None))(
             using
             any(),
             any()
@@ -227,7 +227,7 @@ class RetrieveOtherReferenceDataServiceSpec
         val memberStatesSeq = convertToCrdlCodeListEntrySeq(memberStatesResult)
 
         when(
-          crdlConnector.fetchCodeList(CodeListCode(equalTo("BC11")), equalTo(None), equalTo(None))(
+          crdlConnector.fetchCodeList(equalTo(CodeListCode.BC11), equalTo(None), equalTo(None))(
             using
             any(),
             any()
@@ -237,7 +237,7 @@ class RetrieveOtherReferenceDataServiceSpec
         val countriesSeq = convertToCrdlCodeListEntrySeq(countriesResult)
 
         when(
-          crdlConnector.fetchCodeList(CodeListCode(equalTo("BC08")), equalTo(None), equalTo(None))(
+          crdlConnector.fetchCodeList(equalTo(CodeListCode.BC08), equalTo(None), equalTo(None))(
             using
             any(),
             any()
@@ -250,7 +250,7 @@ class RetrieveOtherReferenceDataServiceSpec
     "rethrow errors" when {
       "the retrieveMemberStates throws an exception" in {
         when(
-          crdlConnector.fetchCodeList(CodeListCode(equalTo("BC11")), equalTo(None), equalTo(None))(
+          crdlConnector.fetchCodeList(equalTo(CodeListCode.BC11), equalTo(None), equalTo(None))(
             using
             any(),
             any()
@@ -258,7 +258,7 @@ class RetrieveOtherReferenceDataServiceSpec
         )
           .thenReturn(Future.failed(UpstreamErrorResponse("InternalServerError", 500, 502)))
         when(
-          crdlConnector.fetchCodeList(CodeListCode(equalTo("BC08")), equalTo(None), equalTo(None))(
+          crdlConnector.fetchCodeList(equalTo(CodeListCode.BC08), equalTo(None), equalTo(None))(
             using
             any(),
             any()
@@ -272,14 +272,14 @@ class RetrieveOtherReferenceDataServiceSpec
 
       "the retrieveCountries throws an exception" in {
         when(
-          crdlConnector.fetchCodeList(CodeListCode(equalTo("BC08")), equalTo(None), equalTo(None))(
+          crdlConnector.fetchCodeList(equalTo(CodeListCode.BC08), equalTo(None), equalTo(None))(
             using
             any(),
             any()
           )
         ).thenReturn(Future.failed(UpstreamErrorResponse("InternalServerError", 500, 502)))
         when(
-          crdlConnector.fetchCodeList(CodeListCode(equalTo("BC11")), equalTo(None), equalTo(None))(
+          crdlConnector.fetchCodeList(equalTo(CodeListCode.BC11), equalTo(None), equalTo(None))(
             using
             any(),
             any()

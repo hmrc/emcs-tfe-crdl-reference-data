@@ -94,6 +94,8 @@ class CrdlConnectorSpec
     "return codelist entries when given the code for a codelist" in {
       stubFor(
         get(urlPathEqualTo("/crdl-cache/lists/BC66"))
+          .withQueryParam("domain", equalTo("Excise"))
+          .withQueryParam("phase", equalTo("FS4.2"))
           .withHeader(HeaderNames.AUTHORIZATION, equalTo("crdl-connector-spec-token"))
           .willReturn(
             ok()
@@ -107,9 +109,59 @@ class CrdlConnectorSpec
         .map(_ shouldBe exciseProductCategories)
     }
 
+    "supply query parameters for the appropriate domain and phase" in {
+      stubFor(
+        get(urlPathEqualTo("/crdl-cache/lists/HMRCBC66"))
+          .withQueryParam("domain", equalTo("Excise-VapingDuty"))
+          .withQueryParam("phase", equalTo("HMRC2026"))
+          .withHeader(HeaderNames.AUTHORIZATION, equalTo("crdl-connector-spec-token"))
+          .willReturn(
+            ok()
+              .withHeader(HeaderNames.CONTENT_TYPE, ContentTypes.JSON)
+              .withBody(Json.stringify(Json.toJson(exciseProductCategories)))
+          )
+      )
+
+      connector
+        .fetchCodeList(CodeListCode.HMRCBC66, filterKeys = None, filterProperties = None)
+        .map(_ shouldBe exciseProductCategories)
+    }
+
+    "fetch without domain and phase when doing so returns no results" in {
+      stubFor(
+        get(urlPathEqualTo("/crdl-cache/lists/HMRCBC66"))
+          .atPriority(1)
+          .withQueryParam("domain", equalTo("Excise-VapingDuty"))
+          .withQueryParam("phase", equalTo("HMRC2026"))
+          .withHeader(HeaderNames.AUTHORIZATION, equalTo("crdl-connector-spec-token"))
+          .willReturn(
+            ok()
+              .withHeader(HeaderNames.CONTENT_TYPE, ContentTypes.JSON)
+              .withBody(Json.stringify(Json.toJson(List.empty)))
+          )
+      )
+
+      stubFor(
+        get(urlPathEqualTo("/crdl-cache/lists/HMRCBC66"))
+          .atPriority(2)
+          .withHeader(HeaderNames.AUTHORIZATION, equalTo("crdl-connector-spec-token"))
+          .willReturn(
+            ok()
+              .withHeader(HeaderNames.CONTENT_TYPE, ContentTypes.JSON)
+              .withBody(Json.stringify(Json.toJson(exciseProductCategories)))
+          )
+      )
+
+      connector
+        .fetchCodeList(CodeListCode.HMRCBC66, filterKeys = None, filterProperties = None)
+        .map(_ shouldBe exciseProductCategories)
+    }
+
     "supply a query parameter to filter the keys of entries when keys are provided for filtering" in {
       stubFor(
         get(urlPathEqualTo("/crdl-cache/lists/BC66"))
+          .withQueryParam("domain", equalTo("Excise"))
+          .withQueryParam("phase", equalTo("FS4.2"))
           .withQueryParam("keys", equalTo("E,I,S"))
           .withHeader(HeaderNames.AUTHORIZATION, equalTo("crdl-connector-spec-token"))
           .willReturn(
@@ -131,6 +183,8 @@ class CrdlConnectorSpec
     "supply a query parameter to filter the properties of entries when properties are provided for filtering" in {
       stubFor(
         get(urlPathEqualTo("/crdl-cache/lists/BC66"))
+          .withQueryParam("domain", equalTo("Excise"))
+          .withQueryParam("phase", equalTo("FS4.2"))
           .withQueryParam("countableFlag", equalTo("true"))
           .withHeader(HeaderNames.AUTHORIZATION, equalTo("crdl-connector-spec-token"))
           .willReturn(
@@ -152,6 +206,8 @@ class CrdlConnectorSpec
     "supply a query parameter to filter the keys and properties of entries when both keys and properties are provided for filtering" in {
       stubFor(
         get(urlPathEqualTo("/crdl-cache/lists/BC66"))
+          .withQueryParam("domain", equalTo("Excise"))
+          .withQueryParam("phase", equalTo("FS4.2"))
           .withQueryParam("keys", equalTo("E,I,S"))
           .withQueryParam("countableFlag", equalTo("true"))
           .withHeader(HeaderNames.AUTHORIZATION, equalTo("crdl-connector-spec-token"))
